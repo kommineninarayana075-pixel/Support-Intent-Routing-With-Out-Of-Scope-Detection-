@@ -5,7 +5,7 @@ Type a customer-support message and the app routes it to one of 150 support inte
 CMP020L016 Deep Learning Applications portfolio (University of Roehampton). It runs locally on CPU and needs no internet.
 
 Training notebook (Colab): <https://colab.research.google.com/drive/1iIL0opDd1kJpUrWOLrq_NscR45dfVXRX?usp=sharing>
-
+Model Weights Drive Link : <https://drive.google.com/file/d/1Kzh8-e7P0qS-YtnYV-vjqUtJTyDoJok0/view?usp=drive_link>
 ## How to run
 
 Needs Python 3.10 or later. Tested on: Apple M1 (macOS-15.5-arm64-arm-64bit), Python 3.12.0, torch 2.14.1, transformers 5.22.1, CPU only. One prediction takes a median 15 ms.
