@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support intent router (educational prototype)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Support intent router</h1>
+  <p class="tag">Educational prototype &middot; CMP020L016 Deep Learning Applications</p>
+
+  <section class="scope">
+    <p><strong>What this is for:</strong> it routes one customer-support message to one of 150 intents (CLINC150),
+       or recommends a human agent when it is not confident. Trained on short English queries, so it is a prototype
+       and must not be used for real customer decisions. Messages stay on this computer and are not stored.</p>
+  </section>
+
+  <form method="post" action="/">
+    <label for="message">Customer message</label>
+    <textarea id="message" name="message" rows="3" placeholder="e.g. i lost my card, can you block it?">{{ message }}</textarea>
+    <button type="submit">Route message</button>
+  </form>
+
+  {% if error %}
+    <div class="card error"><strong>Could not route that message.</strong> <span>{{ error }}</span></div>
+  {% endif %}
+
+  {% if result %}
+    {% set pct = (result.confidence * 100) | round(0) | int %}
+    {% set thr = (result.threshold * 100) | round(0) | int %}
+    {% if result.escalate %}
+      <div class="card escalate">
+        <strong>Not sure: escalate to a human agent</strong>
+        <span>Confidence {{ pct }}% is below the {{ thr }}% threshold. Closest intent: {{ result.best_guess.replace('_', ' ') }}.</span>
+        <div class="bar"><div class="fill" style="width: {{ pct }}%"></div><div class="mark" style="left: {{ thr }}%"></div></div>
+      </div>
+    {% else %}
+      <div class="card ok">
+        <strong>{{ result.intent.replace('_', ' ') }}</strong>
+        <span>Domain: {{ result.domain.replace('_', ' ') }} &middot; confidence {{ pct }}% (threshold {{ thr }}%)</span>
+        <div class="bar"><div class="fill" style="width: {{ pct }}%"></div><div class="mark" style="left: {{ thr }}%"></div></div>
+      </div>
+    {% endif %}
+    <h2>Top 3 intents</h2>
+    <ol>
+      {% for label, p in result.top3 %}<li>{{ label.replace('_', ' ') }}: {{ '%.1f' % (p * 100) }}%</li>{% endfor %}
+    </ol>
+    <p class="small">Prediction took {{ '%.0f' % result.elapsed_ms }} ms on this CPU.</p>
+  {% endif %}
+
+  <p class="small foot">Prototype for learning. Confidence is the model's own estimate and can be wrong,
+     especially for questions far from the 150 support topics.</p>
+</main>
+</body>
+</html>

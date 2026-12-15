@@ -1,0 +1,7 @@
+pytest
+reportlab
+matplotlib
+pillow
+pypdf
+playwright
+python-docx

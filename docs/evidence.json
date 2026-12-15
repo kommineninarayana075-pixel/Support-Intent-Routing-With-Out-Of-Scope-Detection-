@@ -1,0 +1,209 @@
+{
+  "environment": {
+    "python": "3.12.0",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64",
+    "torch": "2.14.1",
+    "transformers": "5.22.1",
+    "flask": "3.1.3",
+    "device": "cpu",
+    "hf_hub_offline": "1",
+    "internet_reachable": true
+  },
+  "parity": [
+    {
+      "text": "can you freeze my bank account right now",
+      "notebook_top": "freeze_account",
+      "notebook_prob": 0.988121,
+      "app_top": "freeze_account",
+      "app_prob": 0.9881209135055542,
+      "max_abs_diff": 4.984365798700309e-07,
+      "notebook_decision": "freeze_account",
+      "app_decision": "freeze_account"
+    },
+    {
+      "text": "can you recommend a good book about roman history",
+      "notebook_top": "fun_fact",
+      "notebook_prob": 0.971467,
+      "app_top": "fun_fact",
+      "app_prob": 0.9714673757553101,
+      "max_abs_diff": 4.935921677388252e-07,
+      "notebook_decision": "fun_fact",
+      "app_decision": "fun_fact"
+    },
+    {
+      "text": "what is the weather going to be like tomorrow",
+      "notebook_top": "weather",
+      "notebook_prob": 0.995171,
+      "app_top": "weather",
+      "app_prob": 0.9951713681221008,
+      "max_abs_diff": 4.999851121101512e-07,
+      "notebook_decision": "weather",
+      "app_decision": "weather"
+    }
+  ],
+  "parity_ok": true,
+  "unseen": [
+    {
+      "text": "I think some of the debits being made from my bank account are not by my consent",
+      "escalate": true,
+      "intent": null,
+      "domain": null,
+      "best_guess": "report_fraud",
+      "confidence": 0.4033145308494568,
+      "top3": [
+        [
+          "report_fraud",
+          0.4033145308494568
+        ],
+        [
+          "account_blocked",
+          0.26157253980636597
+        ],
+        [
+          "balance",
+          0.08342257142066956
+        ]
+      ]
+    },
+    {
+      "text": "How can i check my college timetable",
+      "escalate": true,
+      "intent": null,
+      "domain": null,
+      "best_guess": "calendar",
+      "confidence": 0.24191908538341522,
+      "top3": [
+        [
+          "calendar",
+          0.24191908538341522
+        ],
+        [
+          "date",
+          0.12982508540153503
+        ],
+        [
+          "next_holiday",
+          0.11954351514577866
+        ]
+      ]
+    },
+    {
+      "text": "what are all the ways using which i can turn off auto debit on my bank account",
+      "escalate": true,
+      "intent": null,
+      "domain": null,
+      "best_guess": "freeze_account",
+      "confidence": 0.875560998916626,
+      "top3": [
+        [
+          "freeze_account",
+          0.875560998916626
+        ],
+        [
+          "account_blocked",
+          0.05385654792189598
+        ],
+        [
+          "transfer",
+          0.01782187819480896
+        ]
+      ]
+    },
+    {
+      "text": "set an alarm for six thirty tomorrow morning",
+      "escalate": false,
+      "intent": "alarm",
+      "domain": "utility",
+      "best_guess": "alarm",
+      "confidence": 0.9951521158218384,
+      "top3": [
+        [
+          "alarm",
+          0.9951521158218384
+        ],
+        [
+          "timer",
+          0.0007084330427460372
+        ],
+        [
+          "reminder_update",
+          0.0006275435443967581
+        ]
+      ]
+    },
+    {
+      "text": "what is the weather like in leeds this weekend",
+      "escalate": false,
+      "intent": "weather",
+      "domain": "utility",
+      "best_guess": "weather",
+      "confidence": 0.9954174757003784,
+      "top3": [
+        [
+          "weather",
+          0.9954174757003784
+        ],
+        [
+          "maybe",
+          0.0003885457990691066
+        ],
+        [
+          "traffic",
+          0.0003846220497507602
+        ]
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "case": "Empty text",
+      "status": 200,
+      "message_shown": "Please type a message first.",
+      "crashed": false
+    },
+    {
+      "case": "Spaces only",
+      "status": 200,
+      "message_shown": "Please type a message first.",
+      "crashed": false
+    },
+    {
+      "case": "Symbols only",
+      "status": 200,
+      "message_shown": "Please include some words or numbers in your message.",
+      "crashed": false
+    },
+    {
+      "case": "Over-long message (600 characters)",
+      "status": 200,
+      "message_shown": "That message is too long (600 characters). Please keep it under 500.",
+      "crashed": false
+    },
+    {
+      "case": "Oversized request (40 KB)",
+      "status": 413,
+      "message_shown": "That request is too large. Please send a shorter message.",
+      "crashed": false
+    }
+  ],
+  "latency": {
+    "message": "can you freeze my bank account right now",
+    "runs": 100,
+    "median_ms": 14.747729000191612,
+    "mean_ms": 14.763127490032275,
+    "p95_ms": 15.286098200203924,
+    "min_ms": 13.971166999908746,
+    "max_ms": 19.289208000373037,
+    "flask_end_to_end_median_ms": 15.653875000225526,
+    "model_load_seconds": 2.4175597080002262,
+    "cpu": "Apple M1",
+    "torch_threads": 4
+  },
+  "pytest": {
+    "summary": "18 passed in 5.59s",
+    "passed": 18,
+    "failed": 0,
+    "ok": true
+  }
+}

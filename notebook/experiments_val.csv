@@ -1,0 +1,8 @@
+config,lr,epochs,encoder,OOS handling,best epoch,closed-set acc,AUROC,AUPR(OOS),τ,in-scope acc@τ,OOS recall@τ,OOS prec@τ,cost@τ,train min
+Baseline TF-IDF+LR,,,-,threshold,,0.9063,0.9086,0.2944,0.57,0.7413,0.9,0.1103,0.2936,
+E1_frozen_lr1e-3_ep5,0.001,5,frozen,threshold,5,0.885,0.8288,0.1453,0.77,0.6427,0.87,0.0775,0.3836,0.9382
+E2_full_lr2e-5_ep3,0.0,3,fine-tuned,threshold,3,0.9057,0.9576,0.5301,0.22,0.798,0.95,0.156,0.2407,2.132
+E3_full_lr5e-5_ep3,0.0,3,fine-tuned,threshold,3,0.9573,0.9647,0.5479,0.845,0.8947,0.96,0.25,0.1232,1.4415
+E4_full_lr2e-5_ep5,0.0,5,fine-tuned,threshold,5,0.9483,0.9617,0.5575,0.575,0.894,0.93,0.2576,0.1535,2.6777
+E5_full_lr5e-5_ep5,0.0,5,fine-tuned,threshold,4,0.963,0.9669,0.5386,0.97,0.8827,0.96,0.2259,0.1301,2.4046
+E6_oosclass_lr5e-05_ep3,0.0,3,fine-tuned,explicit class + thr,3,0.96,0.9779,0.767,0.855,0.894,0.96,0.2481,0.1232,1.5212

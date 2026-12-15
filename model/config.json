@@ -1,0 +1,57 @@
+{
+  "task": "CLINC150 intent routing with out-of-scope escalation",
+  "base_model": "distilbert-base-uncased",
+  "architecture": [
+    "DistilBertForSequenceClassification"
+  ],
+  "weights_file": "best_model.pth",
+  "hf_config_dir": "hf_config",
+  "tokenizer_dir": "tokenizer",
+  "preprocessing": {
+    "strip": true,
+    "lowercase": true,
+    "max_length": 32,
+    "padding": "max_length",
+    "truncation": true
+  },
+  "num_labels": 150,
+  "classes_file": "classes.json",
+  "oos_handling": "max_softmax_threshold",
+  "oos_label": null,
+  "temperature": 0.8284339308738708,
+  "threshold": 0.94,
+  "decision_rule": "escalate if max in-scope probability (after softmax(logits / temperature)) < threshold, or the 'oos' class is predicted",
+  "cost_model": {
+    "misroute": 3.0,
+    "unnecessary_escalation": 1.0,
+    "assumed_oos_share": 0.2
+  },
+  "selected_config": {
+    "name": "E3_full_lr5e-5_ep3",
+    "lr": 5e-05,
+    "epochs": 3,
+    "freeze_encoder": false,
+    "oos_class": false,
+    "best_epoch": 3,
+    "seed": 42
+  },
+  "validation_metrics": {
+    "closed_set_acc": 0.9573333333333334,
+    "auroc": 0.9602433333333333,
+    "aupr_oos": 0.5069936345355138,
+    "ece_in_scope": 0.01337316652387378,
+    "threshold": 0.94,
+    "in_scope_acc@thr": 0.8833333333333333,
+    "oos_recall@thr": 0.96,
+    "oos_precision@thr": 0.22695035460992907,
+    "escalation_rate_in": 0.109,
+    "cost@thr": 0.12960000000000002
+  },
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "sklearn": "1.6.1"
+  },
+  "exported_utc": "2026-11-14T14:17:20+00:00"
+}
