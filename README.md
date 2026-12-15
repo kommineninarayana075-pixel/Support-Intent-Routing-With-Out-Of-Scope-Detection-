@@ -4,7 +4,7 @@ Type a customer-support message and the app routes it to one of 150 support inte
 "Not sure: escalate to a human agent" when the model is not confident enough. Educational prototype for the
 CMP020L016 Deep Learning Applications portfolio (University of Roehampton). It runs locally on CPU and needs no internet.
 
-Repository: https://github.com/YOU/support-intent-routing  |  Training notebook (Colab): <Colab notebook link>
+Training notebook (Colab): <https://colab.research.google.com/drive/1iIL0opDd1kJpUrWOLrq_NscR45dfVXRX?usp=sharing>
 
 ## How to run
 
